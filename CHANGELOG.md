@@ -2,6 +2,16 @@
 
 Times are UK time. Newest first.
 
+## 28 Dec 2026, 15:27: eight new features
+- Click a tick box in the strip to tick it.
+- Auto-fill: a track named after a drum layer gets that layer's notes once, if empty.
+- Layer picker and Insert in the big window.
+- Stamp (date, tempo, key), Samples (Simpler sample names), Lock and Export all (one text file for the set).
+- Big window has a second toolbar row; the editor moved down 20 px.
+- Saved state also holds the lock and auto-fill flags. Older saves still load.
+- Tests added in tests/. Offline results this build: device 28 passed, 0 failed; viewer 3 passed, 0 failed.
+- Not yet tested in Ableton.
+
 ## 28 Dec 2026, 15:16: first upload
 - Notes device: small strip plus a resizable big window with live formatted preview.
 - Formatting: headers, bold, bullets, tick boxes, `code`, and ==highlight==. Format buttons act on the last line.

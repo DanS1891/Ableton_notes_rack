@@ -2,11 +2,12 @@
 // Write: # header, ## smaller header, **bold**, ==highlight==, `words to type`, - bullet, - [ ] tick box. Drag up and down to scroll.
 autowatch = 0; inlets = 1; outlets = 1;
 mgraphics.init(); mgraphics.relative_coords = 0; mgraphics.autofill = 0;
-var banner = "", title = "", topY = 0, M = mgraphics, src = "", rows = [], total = 0, scroll = 0, sy = 0, s0 = 0, laid = -1, dragging = false;
+var banner = "", title = "", locked = false, topY = 0, M = mgraphics, src = "", rows = [], total = 0, scroll = 0, sy = 0, s0 = 0, laid = -1, dragging = false;
 var BG = [.055, .055, .055], INK = [.94, .93, .90], DIM = [.66, .65, .62], HOT = [1, .30, .43], ACC = [.78, .09, .24], CODE = [.97, .78, .42];
 function render(s) { src = String(arguments.length > 1 ? Array.prototype.slice.call(arguments).join(" ") : s); laid = -1; mgraphics.redraw(); }
 function clear() { render(""); }
 function header(n) { topY = Number(n) || 0; laid = -1; mgraphics.redraw(); }
+function lock(n) { locked = Number(n) > 0; mgraphics.redraw(); }
 function settitle() { title = Array.prototype.slice.call(arguments).join(" "); mgraphics.redraw(); }
 function vis() { return mgraphics.size[1] - topY; }
 function accent(r, g, b) { HOT = [r, g, b]; ACC = [r * .8, g * .8, b * .8]; mgraphics.redraw(); }
@@ -32,11 +33,11 @@ function layout() {
         else if ((m = /^\s*[-*]\s+(.*)$/.exec(ln))) { kind = "li"; mark = "b"; body = m[1]; ind = 12; if (/^\s{2,}/.test(ln)) ind = 24; }
         var pieces = inline(body), words = [], p;
         for (p = 0; p < pieces.length; p++) { var ws = pieces[p].t.split(/(\s+)/); for (k = 0; k < ws.length; k++) if (ws[k]) words.push({ t: ws[k], b: pieces[p].b || kind.charAt(0) === "h", c: pieces[p].c, h: pieces[p].h }); }
-        var lh = z + 4, x = ind, row = { y: y, z: z, kind: kind, mark: mark, ind: ind, items: [] }, first = true;
+        var lh = z + 4, x = ind, row = { y: y, z: z, kind: kind, mark: mark, ind: ind, items: [], line: i }, first = true;
         for (j = 0; j < words.length; j++) {
             var wd = words[j], w = width(wd.t, z, wd.b);
             if (/^\s+$/.test(wd.t)) { if (x > ind) { x += w; if (row.items.length && row.items[row.items.length - 1].h && words[j + 1] && words[j + 1].h) row.items[row.items.length - 1].gap = w; } continue; }
-            if (x + w > W && x > ind) { rows.push(row); y += lh; first = false; row = { y: y, z: z, kind: kind, mark: "", ind: ind, items: [] }; x = ind; }
+            if (x + w > W && x > ind) { rows.push(row); y += lh; first = false; row = { y: y, z: z, kind: kind, mark: "", ind: ind, items: [], line: i }; x = ind; }
             row.items.push({ x: x, t: wd.t, b: wd.b, c: wd.c, h: wd.h, w: w, gap: 0 }); x += w;
         }
         rows.push(row); y += lh + (kind.charAt(0) === "h" ? 2 : 0);
@@ -46,7 +47,7 @@ function layout() {
 function paint() {
     var w = mgraphics.size[0], h = mgraphics.size[1], i, j, vh = h - topY; M.set_source_rgba(BG[0], BG[1], BG[2], 1); M.rectangle(0, 0, w, h); M.fill();
     if (laid < 0) layout();
-    if (!rows.length) { font(10.5, false); M.set_source_rgba(DIM[0], DIM[1], DIM[2], 1); M.move_to(8, topY + 16); M.text_path("No notes yet. Press Big to write some."); M.fill(); }
+    if (!rows.length) { font(10.5, false); M.set_source_rgba(DIM[0], DIM[1], DIM[2], 1); M.move_to(8, topY + 16); M.text_path("No notes yet."); M.fill(); M.move_to(8, topY + 31); M.text_path("Press Big to write."); M.fill(); }
     for (i = 0; i < rows.length; i++) {
         var r = rows[i], y = r.y + topY - scroll; if (y > h || y + r.z + 6 < topY) continue; var base = y + r.z + 1;
         if (r.mark === "b") { M.set_source_rgba(HOT[0], HOT[1], HOT[2], 1); M.ellipse(7, base - r.z * .55, 4, 4); M.fill(); }
@@ -60,8 +61,9 @@ function paint() {
     }
     if (topY) {                                           // the strip's header: the track's name, drawn over anything scrolled underneath
         M.set_source_rgba(BG[0], BG[1], BG[2], 1); M.rectangle(0, 0, w, topY); M.fill();
-        var nm = title || "Notes"; font(11, true); while (nm.length > 2 && M.text_measure(nm)[0] > 78) nm = nm.substring(0, nm.length - 1); if (nm !== (title || "Notes")) nm += "...";
+        var nm = title || "Notes"; font(11, true); var mw = w - 8 - (locked ? 14 : 0); while (nm.length > 2 && M.text_measure(nm)[0] > mw) nm = nm.substring(0, nm.length - 1); if (nm !== (title || "Notes")) nm += "...";
         M.set_source_rgba(INK[0], INK[1], INK[2], 1); M.move_to(7, 15); M.text_path(nm); M.fill();
+        if (locked) { M.set_source_rgba(HOT[0], HOT[1], HOT[2], 1); M.rectangle(w - 14, 10, 9, 7); M.fill(); M.set_line_width(1.5); M.arc(w - 9.5, 10, 3, Math.PI, 2 * Math.PI, 1); M.stroke(); }
         M.set_source_rgba(.2, .2, .21, 1); M.rectangle(6, topY - 2, w - 12, 1); M.fill();
     }
     if (banner) { M.set_source_rgba(.78, .09, .24, 1); M.rectangle(0, h - 22, w, 22); M.fill(); font(10.5, true); M.set_source_rgba(1, 1, 1, 1); M.move_to(8, h - 7); M.text_path(banner); M.fill(); }
@@ -69,7 +71,8 @@ function paint() {
 }
 function step(d) { scroll = Math.max(0, Math.min(Math.max(0, total - vis()), scroll + d)); mgraphics.redraw(); }
 function onclick(x, y) {
-    var w = mgraphics.size[0], h = mgraphics.size[1]; dragging = false;
+    var i, r, ry; dragging = false;
+    if (x < 22) for (i = 0; i < rows.length; i++) { r = rows[i]; ry = r.y + topY - scroll; if ((r.mark === "o" || r.mark === "x") && y >= ry - 1 && y <= ry + r.z + 5) { outlet(0, "toggle", r.line); return; } }   // a click on a tick box ticks it
     dragging = true; sy = y; s0 = scroll;
 }
 function ondrag(x, y) { if (!dragging) return; var mx = Math.max(0, total - vis()); scroll = Math.max(0, Math.min(mx, s0 - (sy - y))); mgraphics.redraw(); }

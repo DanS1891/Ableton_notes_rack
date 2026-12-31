@@ -2,6 +2,11 @@
 
 A small audio-effect device for Ableton Live 12. It keeps notes with a track or rack layer, in a narrow strip, with a big window to write and format them. Audio passes through untouched.
 
+## Preview
+The notes area of the strip, drawn by the device's own drawing code (Live's own Big and Clear buttons sit above it and are not shown here).
+
+![Punch layer note in the strip](docs/strip-punch.png) ![Mixing checklist with two boxes ticked](docs/strip-mixing.png)
+
 ## Windows and Mac
 The same `device/Notes.amxd` works on both. Max for Live devices are not built per system. Copy it into your User Library under Presets > Audio Effects > Max Audio Effect:
 - Windows: `C:\Users\<you>\Documents\Ableton\User Library` (or the OneDrive Documents folder if Live uses it)

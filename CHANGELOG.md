@@ -2,6 +2,10 @@
 
 Times are UK time. Newest first.
 
+## 31 Dec 2026, 11:43: preview images
+- Two preview images of the strip in the README (docs/strip-punch.png, docs/strip-mixing.png), made by tests/make_previews.js.
+- They are drawn by the device's own code, not screenshots from Ableton.
+
 ## 31 Dec 2026, 11:41: more layer notes, Windows and Mac
 - New layer notes: Synths group, FX group, Mixing checklist, Mastering checklist (18 in all).
 - Auto-fill rules added for Synths, FX, Mixing and Mastering track names.

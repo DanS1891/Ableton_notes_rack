@@ -25,7 +25,7 @@ let wrote=null;function File(p,m,t){this.p=p;this.isopen=1;this.writestring=s=>{
 const o=[[],[],[],[],[],[],[]];const c={Task,LiveAPI,Global,File,outlet:(n,...a)=>o[n].push(a),encodeURIComponent,decodeURIComponent,String,Date,Number,Math,Array,RegExp,messagename:'',patcher:{getnamed:()=>({subpatcher:()=>null})}};
 vm.createContext(c);vm.runInContext(fs.readFileSync('out/_notes_embedded.js','utf8'),c);
 const last=n=>o[n][o[n].length-1];
-ok(c.LAYERS.length===14,'14 layers built in');
+ok(c.LAYERS.length===18,'18 layers built in');
 // ---- init on the "Punch" track, empty notes -> auto-fills
 c.init();run();
 ok(c.cur.indexOf('# Punch')===0,'auto-fills Punch notes from the track name');
@@ -64,5 +64,5 @@ ok(!/999/.test(G.ids),'dead device removed from the shared list');
 c.savepath('cancel');wrote=null;c.savepath('cancel');ok(wrote===null,'cancel writes nothing');
 // ---- name rules
 const g=n=>{const k=c.guess(n);return k<0?'-':c.LAYERS[k][0]};
-const want={'Top':'Top kick','Top Kick':'Top kick','Punch':'Punch','Rumble':'Rumble','Grit':'Grit','Closed Hat':'Closed Hat','CH':'Closed Hat','Open Hat':'Open Hat','OH':'Open Hat','Clap':'Clap','Percs':'Percs','Ride 1':'Ride 1','Ride 2':'Ride 2','Ride':'Ride 1','Tops':'Tops group','Kick':'Kick group','Drums':'Drums group','Master':'Master','14 Simpler':'-','Synths':'-','7 Simpler':'-'};
+const want={'Top':'Top kick','Top Kick':'Top kick','Punch':'Punch','Rumble':'Rumble','Grit':'Grit','Closed Hat':'Closed Hat','CH':'Closed Hat','Open Hat':'Open Hat','OH':'Open Hat','Clap':'Clap','Percs':'Percs','Ride 1':'Ride 1','Ride 2':'Ride 2','Ride':'Ride 1','Tops':'Tops group','Kick':'Kick group','Drums':'Drums group','Master':'Master','Mixing':'Mixing checklist','Mix':'Mixing checklist','Mastering':'Mastering checklist','Mix Bus':'-','FX':'FX group','Vocal FX':'-','Synths':'Synths group','14 Simpler':'-','7 Simpler':'-'};
 let bad=Object.keys(want).filter(k=>g(k)!==want[k]).map(k=>k+'->'+g(k));ok(!bad.length,'name rules '+bad.join(', '));

@@ -112,7 +112,7 @@ function toggle(n) {
 }
 
 // ---- layer notes: the track's name picks them (auto-fill once, when the notes are empty), or pick one in the big window
-var RULES = [[/^tops\b|tops group/, "Tops group"], [/top\s*kick|kick\s*top|^top$/, "Top kick"], [/punch/, "Punch"], [/rumble/, "Rumble"], [/grit/, "Grit"], [/closed|clsd|c\.?\s?hat|^ch\b/, "Closed Hat"], [/open|o\.?\s?hat|^oh\b/, "Open Hat"], [/clap/, "Clap"], [/perc/, "Percs"], [/ride\s*2|ride2/, "Ride 2"], [/ride/, "Ride 1"], [/kick/, "Kick group"], [/drums?\b/, "Drums group"], [/master/, "Master"]];
+var RULES = [[/mastering/, "Mastering checklist"], [/^mix$|mixing|mix check/, "Mixing checklist"], [/^tops\b|tops group/, "Tops group"], [/top\s*kick|kick\s*top|^top$/, "Top kick"], [/punch/, "Punch"], [/rumble/, "Rumble"], [/grit/, "Grit"], [/closed|clsd|c\.?\s?hat|^ch\b/, "Closed Hat"], [/open|o\.?\s?hat|^oh\b/, "Open Hat"], [/clap/, "Clap"], [/perc/, "Percs"], [/ride\s*2|ride2/, "Ride 2"], [/ride/, "Ride 1"], [/synth/, "Synths group"], [/^fx\b|fx group|^effects?$/, "FX group"], [/kick/, "Kick group"], [/drums?\b/, "Drums group"], [/master/, "Master"]];
 function find(name) { var i; for (i = 0; i < LAYERS.length; i++) if (LAYERS[i][0] === name) return i; return -1; }
 function guess(n) { var i; n = String(n).toLowerCase(); for (i = 0; i < RULES.length; i++) if (RULES[i][0].test(n)) return find(RULES[i][1]); return -1; }
 function autofill() {

@@ -101,6 +101,69 @@
 - Limiter after it. Both **bypassed by default**
 - [ ] A/B with and without
 - [ ] Reference track is outside this group
+=== Synths group
+# Synths group
+**Job:** all synths as one, under the kick
+- EQ Eight: high-pass 120 to 150 Hz. Cut 2 dB at 250 to 400 Hz if boxy
+- Pro-C 2 from Punch: 4:1, attack 0 to 1 ms, release 80 to 100 ms, 4 to 6 dB
+- Glue: 2:1, attack 10 ms, release 0.2 s, 1 to 2 dB
+- Saturator: soft sine, drive 2 to 4 dB, dry/wet about 30%
+- Auto Filter: low-pass 24 dB, resonance about 15%
+- Utility: Bass Mono at 150 Hz, width 100 to 120%, gain -18 dB
+- Macros: **Duck**, **Filter**, **Drive**, **Width**
+- No reverb or delay here. Use the returns
+- [ ] Solo with Punch: kick cuts through, no gap in the low end
+- [ ] Filter fully open by default
+=== FX group
+# FX group
+**Job:** risers, impacts and sweeps as one. Keeps the low end clear
+- EQ Eight: high-pass 200 Hz. FX never sit under the kick
+- Pro-C 2 from Punch: 3:1, attack 1 ms, release 80 ms, 2 to 4 dB
+- Saturator: soft sine, drive 1 to 3 dB, dry/wet about 20%
+- Utility: Bass Mono at 200 Hz, width 120 to 140%
+- Tracks: **riser** (Riser Rack), **impact / downlifter**, **reverse and sweep**
+- Macro **Build** = Riser Rack's one knob. Automate it up in builds
+- Reverb and delay from the returns, not here
+- [ ] Nothing under 200 Hz in the spectrum
+- [ ] Gone or ducked on the drop, so the kick lands clean
+=== Mixing checklist
+# Mixing checklist
+**Job:** same order every time
+## Set up
+- [ ] Every track at -18 dB on its Utility. Nothing in the red
+- [ ] Reference track in, level matched, outside the master
+## Kick first
+- [ ] Top kick, Punch and Rumble balanced on their own
+- [ ] Rumble is gone while the kick hits
+- [ ] Only Punch drives the sidechain
+## Build the mix
+- [ ] Tops under the kick, ducked 2 to 4 dB
+- [ ] Synths ducked 4 to 6 dB, high-passed at 120 to 150 Hz
+- [ ] FX high-passed at 200 Hz, ducked on the drop
+## Fix problems
+- [ ] Mud: cut 2 to 3 dB at 200 to 400 Hz on the track causing it
+- [ ] Harsh: cut 2 to 3 dB at 2 to 5 kHz
+- [ ] Only kick and rumble below 100 Hz
+## Check
+- [ ] Mono: kick and rumble still hit
+- [ ] Quiet volume: kick still clear
+- [ ] A/B with the reference: kick weight, brightness, width
+- [ ] No track clipping. Master peaks at -6 dB or lower before the limiter
+=== Mastering checklist
+# Mastering checklist
+**Job:** light touch. The limiter is last
+- [ ] Mix is finished. Master chain bypassed, peaks at -6 dB or lower
+- [ ] EQ Eight: high-pass 25 to 30 Hz
+- [ ] Glue: 2:1, attack 30 ms, release 0.2 s, 1 to 2 dB
+- [ ] Saturator: soft clip, 1 to 2 dB, dry/wet about 30%
+- [ ] Utility: Bass Mono at 120 Hz
+- [ ] Clipper, then Limiter with ceiling -1 dB
+- [ ] Loudness about -7 to -6 LUFS, true peak under -1 dB
+- [ ] A/B with the reference at matched loudness: kick, brightness, width
+- [ ] Mono check
+- **If it pumps or clips:** lower the loudest track, not the limiter
+- [ ] Export 24-bit WAV at 44.1 kHz. Dither only when going to 16-bit
+- [ ] Listen on phone, headphones and speakers
 === Master
 # Master
 **Job:** glue and loudness. Keep it light while mixing

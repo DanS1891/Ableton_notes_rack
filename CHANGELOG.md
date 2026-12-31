@@ -2,6 +2,13 @@
 
 Times are UK time. Newest first.
 
+## 31 Dec 2026, 11:41: more layer notes, Windows and Mac
+- New layer notes: Synths group, FX group, Mixing checklist, Mastering checklist (18 in all).
+- Auto-fill rules added for Synths, FX, Mixing and Mastering track names.
+- README now says the one file works on Windows and Mac, with where to put it.
+- Offline results this build: device 28 passed, 0 failed; viewer 3 passed, 0 failed.
+- Not yet tested in Ableton.
+
 ## 28 Dec 2026, 15:27: eight new features
 - Click a tick box in the strip to tick it.
 - Auto-fill: a track named after a drum layer gets that layer's notes once, if empty.
